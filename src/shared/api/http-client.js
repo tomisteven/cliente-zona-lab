@@ -1,5 +1,6 @@
 const DEFAULT_API_BASE_URL = '/api';
 const CSRF_COOKIE = 'zl_admin_csrf';
+const CSRF_STORAGE_KEY = 'zl_admin_csrf';
 const ABSOLUTE_URL_PATTERN = /^(?:[a-z][a-z\d+.-]*:)?\/\//i;
 
 export class ApiError extends Error {
@@ -62,6 +63,36 @@ export function resolveMediaUrl(src) {
 
 function buildUrl(path) {
   return getApiUrl(path);
+}
+
+export function setCsrfToken(token) {
+  if (typeof window === 'undefined' || !token) {
+    return;
+  }
+
+  window.sessionStorage.setItem(CSRF_STORAGE_KEY, token);
+}
+
+export function clearCsrfToken() {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  window.sessionStorage.removeItem(CSRF_STORAGE_KEY);
+}
+
+export function getCsrfToken() {
+  const cookieToken = getCookie(CSRF_COOKIE);
+
+  if (cookieToken) {
+    return cookieToken;
+  }
+
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  return window.sessionStorage.getItem(CSRF_STORAGE_KEY);
 }
 
 export function getCookie(name) {
@@ -166,7 +197,7 @@ export async function request(path, { signal, headers, body, ...options } = {}) 
 }
 
 export function adminRequest(path, options = {}) {
-  const csrfToken = getCookie(CSRF_COOKIE);
+  const csrfToken = getCsrfToken();
 
   return request(path, {
     ...options,

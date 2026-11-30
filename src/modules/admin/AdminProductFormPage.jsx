@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { TrashIcon } from '../../shared/components/Icons.jsx';
 import { ErrorState, LoadingState } from '../../shared/components/PageStates.jsx';
+import { MAX_MEDIA_FILE_MB } from '../../shared/utils/files.js';
 import { CATALOG_CATEGORIES } from '../catalog/catalog.constants.js';
 import {
   createAdminProduct,
@@ -598,7 +599,7 @@ export default function AdminProductFormPage() {
           <AdminImageField
             id="product-image"
             label="Imagen principal"
-            hint="PNG, JPG o WEBP de hasta 8 MB. Usá una foto clara del producto, idealmente cuadrada."
+            hint={`PNG, JPG o WEBP de hasta ${MAX_MEDIA_FILE_MB} MB. Usá una foto clara del producto, idealmente cuadrada.`}
             value={form.imageUrl}
             onChange={(value) => updateField('imageUrl', value)}
           />

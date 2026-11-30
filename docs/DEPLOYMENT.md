@@ -15,11 +15,14 @@ VITE_MEDIA_BASE_URL=https://api.example.com
 VITE_SITE_URL=https://www.example.com
 VITE_GOOGLE_SITE_VERIFICATION=
 VITE_BING_SITE_VERIFICATION=
+VITE_MAX_DESIGN_MB=2
+VITE_MAX_MEDIA_MB=4
 SEO_API_BASE_URL=https://api.example.com/api
 ```
 
 - `VITE_API_BASE_URL` debe incluir `/api` si la API usa ese prefijo.
 - `VITE_MEDIA_BASE_URL` debe ser el origen de la API o un CDN de imágenes.
+- `VITE_MAX_DESIGN_MB` y `VITE_MAX_MEDIA_MB` deben coincidir con el backend. Con backend en Vercel: `2` y `4`.
 - `VITE_SITE_URL` debe ser el dominio público exacto, sin barra final.
 - `VITE_GOOGLE_SITE_VERIFICATION` y `VITE_BING_SITE_VERIFICATION` son opcionales.
 - `SEO_API_BASE_URL` se usa solo en `build:seo` y no se publica.
@@ -82,6 +85,7 @@ TRUST_PROXY=true
 - `none` requiere HTTPS.
 - Si ambos dominios pertenecen al mismo sitio, `lax` puede ser suficiente.
 - El frontend ya envía `credentials: 'include'`.
+- Si frontend y API están en dominios distintos, el token CSRF se guarda en `sessionStorage` porque la cookie de la API no es legible desde el frontend. La cookie de sesión sigue siendo HttpOnly.
 
 ## Cache
 

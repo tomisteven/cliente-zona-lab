@@ -2,7 +2,11 @@ import { useState } from 'react';
 
 import { resolveMediaUrl } from '../../shared/api/http-client.js';
 import { UploadIcon } from '../../shared/components/Icons.jsx';
-import { validateMediaFile, MEDIA_FILE_ACCEPT } from '../../shared/utils/files.js';
+import {
+  validateMediaFile,
+  MEDIA_FILE_ACCEPT,
+  MAX_MEDIA_FILE_MB,
+} from '../../shared/utils/files.js';
 import { uploadAdminMedia } from './admin.api.js';
 import AdminMediaPicker from './AdminMediaPicker.jsx';
 
@@ -78,7 +82,7 @@ export default function AdminImageField({ id, label, value, onChange, hint }) {
             onChange={handleFileChange}
             disabled={uploading}
           />
-          <p className="field-hint">{hint ?? 'PNG, JPG o WEBP · hasta 8 MB.'}</p>
+          <p className="field-hint">{hint ?? `PNG, JPG o WEBP · hasta ${MAX_MEDIA_FILE_MB} MB.`}</p>
         </div>
       </div>
 

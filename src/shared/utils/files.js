@@ -1,7 +1,15 @@
+function resolveLimitMb(rawValue, fallback) {
+  const value = Number(rawValue);
+
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
 export const DESIGN_FILE_ACCEPT = '.png,.jpg,.jpeg,.webp,.svg,.pdf';
-export const MAX_DESIGN_FILE_BYTES = 10 * 1024 * 1024;
+export const MAX_DESIGN_FILE_MB = resolveLimitMb(import.meta.env.VITE_MAX_DESIGN_MB, 10);
+export const MAX_DESIGN_FILE_BYTES = MAX_DESIGN_FILE_MB * 1024 * 1024;
 export const MEDIA_FILE_ACCEPT = '.png,.jpg,.jpeg,.webp';
-export const MAX_MEDIA_FILE_BYTES = 8 * 1024 * 1024;
+export const MAX_MEDIA_FILE_MB = resolveLimitMb(import.meta.env.VITE_MAX_MEDIA_MB, 8);
+export const MAX_MEDIA_FILE_BYTES = MAX_MEDIA_FILE_MB * 1024 * 1024;
 
 const MEDIA_MIME_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 
@@ -23,7 +31,7 @@ export function validateDesignFile(file) {
   }
 
   if (file.size > MAX_DESIGN_FILE_BYTES) {
-    return 'El archivo supera los 10 MB.';
+    return `El archivo supera los ${MAX_DESIGN_FILE_MB} MB.`;
   }
 
   return null;
@@ -39,7 +47,7 @@ export function validateMediaFile(file) {
   }
 
   if (file.size > MAX_MEDIA_FILE_BYTES) {
-    return 'La imagen supera los 8 MB.';
+    return `La imagen supera los ${MAX_MEDIA_FILE_MB} MB.`;
   }
 
   return null;

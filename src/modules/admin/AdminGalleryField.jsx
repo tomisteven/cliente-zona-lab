@@ -2,7 +2,11 @@ import { useState } from 'react';
 
 import { resolveMediaUrl } from '../../shared/api/http-client.js';
 import { CloseIcon, UploadIcon } from '../../shared/components/Icons.jsx';
-import { MEDIA_FILE_ACCEPT, validateMediaFile } from '../../shared/utils/files.js';
+import {
+  MEDIA_FILE_ACCEPT,
+  MAX_MEDIA_FILE_MB,
+  validateMediaFile,
+} from '../../shared/utils/files.js';
 import { deleteAdminMedia, uploadAdminMedia } from './admin.api.js';
 import AdminMediaPicker from './AdminMediaPicker.jsx';
 
@@ -176,7 +180,8 @@ export default function AdminGalleryField({
           disabled={uploading || values.length >= max}
         />
         <p className="field-hint">
-          PNG, JPG o WEBP de hasta 8 MB. La primera imagen del producto se usa como portada.
+          PNG, JPG o WEBP de hasta {MAX_MEDIA_FILE_MB} MB. La primera imagen del producto se usa
+          como portada.
         </p>
       </div>
 

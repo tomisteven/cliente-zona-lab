@@ -19,6 +19,7 @@
 - No guardar el token de sesión en `localStorage` ni `sessionStorage`.
 - No leer la cookie HttpOnly desde JavaScript.
 - El token CSRF se lee de `zl_admin_csrf` y se envía en `x-csrf-token`.
+- Si frontend y API están en dominios distintos, el token CSRF se guarda en `sessionStorage` porque la cookie de la API no es legible desde el frontend. El token de sesión nunca se guarda en storage.
 - Un `401` debe limpiar el estado de sesión y redirigir al login.
 - La contraseña de aplicación SMTP se carga en el panel, viaja solo al backend y nunca se guarda ni se lee desde el navegador.
 

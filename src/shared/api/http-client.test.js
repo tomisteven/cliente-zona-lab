@@ -25,6 +25,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   clearCsrfCookie();
+  window.sessionStorage.clear();
 });
 
 describe('getApiUrl', () => {
@@ -151,6 +152,17 @@ describe('adminRequest', () => {
     await adminRequest('/admin/products');
 
     expect(fetchMock.mock.calls[0][1].headers['x-csrf-token']).toBe('token-de-prueba');
+  });
+
+  it('usa el token CSRF guardado cuando la cookie no es legible', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ items: [] }));
+
+    window.sessionStorage.setItem('zl_admin_csrf', 'token-session');
+    vi.stubGlobal('fetch', fetchMock);
+
+    await adminRequest('/admin/products');
+
+    expect(fetchMock.mock.calls[0][1].headers['x-csrf-token']).toBe('token-session');
   });
 
   it('emite admin:unauthorized ante un 401 en rutas admin', async () => {

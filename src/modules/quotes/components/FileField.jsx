@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { CloseIcon, UploadIcon } from '../../../shared/components/Icons.jsx';
 import {
   DESIGN_FILE_ACCEPT,
+  MAX_DESIGN_FILE_MB,
   isImageFile,
   validateDesignFile,
 } from '../../../shared/utils/files.js';
@@ -82,7 +83,7 @@ export default function FileField({ id, label, hint, file, onChange }) {
         <label className="file-drop" htmlFor={id}>
           <UploadIcon />
           <span>Seleccionar archivo</span>
-          <small>PNG, JPG, WEBP, SVG o PDF · hasta 10 MB</small>
+          <small>PNG, JPG, WEBP, SVG o PDF · hasta {MAX_DESIGN_FILE_MB} MB</small>
         </label>
       )}
 
