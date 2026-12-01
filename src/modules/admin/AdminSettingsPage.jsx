@@ -14,6 +14,7 @@ const EMPTY_FORM = {
   heroTitle: '',
   heroSubtitle: '',
   heroImageUrl: '',
+  logoUrl: '',
   emailNotificationsEnabled: false,
   notificationEmail: '',
   smtpHost: '',
@@ -30,6 +31,7 @@ function mapSettingsToForm(settings) {
     heroTitle: settings.heroTitle,
     heroSubtitle: settings.heroSubtitle,
     heroImageUrl: settings.heroImageUrl ?? '',
+    logoUrl: settings.logoUrl ?? '',
     emailNotificationsEnabled: Boolean(settings.emailNotificationsEnabled),
     notificationEmail: settings.notificationEmail ?? '',
     smtpHost: settings.smtpHost ?? '',
@@ -46,6 +48,7 @@ export default function AdminSettingsPage() {
   const [loadError, setLoadError] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [initialHeroImageUrl, setInitialHeroImageUrl] = useState('');
+  const [initialLogoUrl, setInitialLogoUrl] = useState('');
   const [hasSmtpAppPassword, setHasSmtpAppPassword] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [saving, setSaving] = useState(false);
@@ -67,6 +70,7 @@ export default function AdminSettingsPage() {
 
         setForm(mapSettingsToForm(settings));
         setInitialHeroImageUrl(settings.heroImageUrl ?? '');
+        setInitialLogoUrl(settings.logoUrl ?? '');
         setHasSmtpAppPassword(Boolean(settings.hasSmtpAppPassword));
         setStatus('ready');
       })
@@ -102,6 +106,7 @@ export default function AdminSettingsPage() {
       heroTitle: form.heroTitle.trim(),
       heroSubtitle: form.heroSubtitle.trim(),
       heroImageUrl: form.heroImageUrl,
+      logoUrl: form.logoUrl,
       emailNotificationsEnabled: form.emailNotificationsEnabled,
       notificationEmail: form.notificationEmail.trim(),
       smtpHost: form.smtpHost.trim(),
@@ -125,7 +130,12 @@ export default function AdminSettingsPage() {
         deleteAdminMedia(initialHeroImageUrl).catch(() => {});
       }
 
+      if (initialLogoUrl && initialLogoUrl !== response.settings.logoUrl) {
+        deleteAdminMedia(initialLogoUrl).catch(() => {});
+      }
+
       setInitialHeroImageUrl(response.settings.heroImageUrl ?? '');
+      setInitialLogoUrl(response.settings.logoUrl ?? '');
       setSuccessMessage('La configuración se guardó correctamente.');
     } catch (error) {
       setSaveError(error.message);
@@ -177,6 +187,21 @@ export default function AdminSettingsPage() {
       {successMessage && <InlineMessage tone="success">{successMessage}</InlineMessage>}
 
       <form className="admin-form" onSubmit={handleSubmit}>
+        <section className="admin-form__section">
+          <div className="admin-form__section-heading">
+            <h2>Marca</h2>
+            <p>El logo se muestra en el encabezado y en el pie del sitio.</p>
+          </div>
+
+          <AdminImageField
+            id="settings-logo"
+            label="Logo del sitio"
+            hint="PNG, JPG o WEBP con fondo transparente. Si no cargás un logo, se usa el texto ZONA LAB."
+            value={form.logoUrl}
+            onChange={(value) => updateField('logoUrl', value)}
+          />
+        </section>
+
         <section className="admin-form__section">
           <div className="admin-form__section-heading">
             <h2>Portada</h2>

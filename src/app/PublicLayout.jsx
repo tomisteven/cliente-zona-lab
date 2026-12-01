@@ -19,11 +19,15 @@ function PublicShell() {
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
-      <SiteHeader whatsappNumber={settings.whatsappNumber} />
+      <SiteHeader whatsappNumber={settings.whatsappNumber} logoUrl={settings.logoUrl} />
       <main id="contenido" className="site-main">
         <Outlet />
       </main>
-      <SiteFooter whatsappNumber={settings.whatsappNumber} categories={CATALOG_CATEGORIES} />
+      <SiteFooter
+        whatsappNumber={settings.whatsappNumber}
+        categories={CATALOG_CATEGORIES}
+        logoUrl={settings.logoUrl}
+      />
       <FloatingWhatsApp whatsappNumber={settings.whatsappNumber} />
     </>
   );

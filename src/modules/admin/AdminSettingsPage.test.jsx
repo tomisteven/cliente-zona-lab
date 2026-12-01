@@ -17,6 +17,7 @@ const SETTINGS = {
   heroTitle: 'Título actual',
   heroSubtitle: 'Subtítulo actual',
   heroImageUrl: '',
+  logoUrl: '',
   emailNotificationsEnabled: false,
   notificationEmail: '',
   smtpHost: '',

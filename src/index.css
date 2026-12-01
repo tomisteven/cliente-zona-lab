@@ -1424,6 +1424,19 @@ p {
   color: var(--accent);
 }
 
+.brand__logo {
+  display: block;
+  width: auto;
+  max-width: 10rem;
+  height: 2.35rem;
+  object-fit: contain;
+}
+
+.brand__logo--footer {
+  height: 2rem;
+  max-width: 8.5rem;
+}
+
 .site-footer__brand > p {
   max-width: 38ch;
   margin-top: 1rem;

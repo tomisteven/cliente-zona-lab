@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 
+import { resolveMediaUrl } from '../api/http-client.js';
 import { useConsent } from '../consent/consent-context.js';
 import { buildWhatsAppUrl } from '../utils/whatsapp.js';
 import { WhatsAppIcon } from './Icons.jsx';
 
-export default function SiteFooter({ whatsappNumber, categories = [] }) {
+export default function SiteFooter({ whatsappNumber, categories = [], logoUrl = '' }) {
   const { openPreferences } = useConsent();
   const whatsappUrl = buildWhatsAppUrl(whatsappNumber);
   const currentYear = new Date().getFullYear();
@@ -14,10 +15,20 @@ export default function SiteFooter({ whatsappNumber, categories = [] }) {
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <Link className="brand brand--footer" to="/">
-            <span className="brand__mark">ZL</span>
-            <span className="brand__text">
-              ZONA<span>LAB</span>
-            </span>
+            {logoUrl ? (
+              <img
+                className="brand__logo brand__logo--footer"
+                src={resolveMediaUrl(logoUrl)}
+                alt=""
+              />
+            ) : (
+              <>
+                <span className="brand__mark">ZL</span>
+                <span className="brand__text">
+                  ZONA<span>LAB</span>
+                </span>
+              </>
+            )}
           </Link>
           <p>
             Diseño, fabricación y personalización de bolsos, mochilas y accesorios para marcas,

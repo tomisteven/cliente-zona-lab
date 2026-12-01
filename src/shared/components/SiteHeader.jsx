@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
+import { resolveMediaUrl } from '../api/http-client.js';
 import { buildWhatsAppUrl } from '../utils/whatsapp.js';
 import { CloseIcon, MenuIcon, WhatsAppIcon } from './Icons.jsx';
 
@@ -11,7 +12,7 @@ const NAV_LINKS = [
   { to: '/contacto', label: 'Contacto' },
 ];
 
-export default function SiteHeader({ whatsappNumber }) {
+export default function SiteHeader({ whatsappNumber, logoUrl = '' }) {
   const [isOpen, setIsOpen] = useState(false);
   const whatsappUrl = buildWhatsAppUrl(whatsappNumber);
 
@@ -23,10 +24,16 @@ export default function SiteHeader({ whatsappNumber }) {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link className="brand" to="/" onClick={closeMenu} aria-label="Zona Lab, inicio">
-          <span className="brand__mark">ZL</span>
-          <span className="brand__text">
-            ZONA<span>LAB</span>
-          </span>
+          {logoUrl ? (
+            <img className="brand__logo" src={resolveMediaUrl(logoUrl)} alt="" />
+          ) : (
+            <>
+              <span className="brand__mark">ZL</span>
+              <span className="brand__text">
+                ZONA<span>LAB</span>
+              </span>
+            </>
+          )}
         </Link>
 
         <nav

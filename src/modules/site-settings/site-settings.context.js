@@ -5,6 +5,7 @@ export const DEFAULT_SITE_SETTINGS = Object.freeze({
   heroSubtitle:
     'Personalizá bolsos, mochilas y accesorios para tu marca, club o empresa. Diseño propio, producción por cantidad y atención directa.',
   heroImageUrl: '',
+  logoUrl: '',
   whatsappNumber: '',
 });
 
