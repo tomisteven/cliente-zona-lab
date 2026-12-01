@@ -106,6 +106,17 @@ export function listAdminMedia({ search, page = 1, limit = 24, signal } = {}) {
   });
 }
 
+export function getAdminGallery({ signal } = {}) {
+  return adminRequest('/admin/gallery', { signal });
+}
+
+export function updateAdminGallery(items) {
+  return adminRequest('/admin/gallery', {
+    method: 'PUT',
+    body: { items },
+  });
+}
+
 export function listAdminQuotes({ page = 1, limit = 20, search, signal } = {}) {
   return adminRequest(`/admin/quotes${buildQuery({ page, limit, search })}`, { signal });
 }

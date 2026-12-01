@@ -366,7 +366,7 @@ function galleryContent(images) {
             (image) => `
           <li>
             <img src="${escapeHtml(absoluteMedia(image.url))}"${responsiveImageAttributes(image.url, '(max-width: 640px) 100vw, 33vw')} alt="${escapeHtml(image.alt)}" width="${image.width ?? 1200}" height="${image.height ?? 900}" loading="lazy" />
-            <span>${escapeHtml(image.alt)}</span>
+            <span>${escapeHtml(image.caption || image.alt)}</span>
           </li>`,
           )
           .join('')}

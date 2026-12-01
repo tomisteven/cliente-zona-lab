@@ -18,6 +18,7 @@ import PublicLayout from './PublicLayout.jsx';
 
 const AdminActivityPage = lazy(() => import('../modules/admin/AdminActivityPage.jsx'));
 const AdminDashboardPage = lazy(() => import('../modules/admin/AdminDashboardPage.jsx'));
+const AdminGalleryPage = lazy(() => import('../modules/admin/AdminGalleryPage.jsx'));
 const AdminLayout = lazy(() => import('../modules/admin/AdminLayout.jsx'));
 const AdminLoginPage = lazy(() => import('../modules/admin/AdminLoginPage.jsx'));
 const AdminMediaPage = lazy(() => import('../modules/admin/AdminMediaPage.jsx'));
@@ -77,6 +78,7 @@ export default function App() {
             <Route path="productos/:id" element={<AdminProductFormPage />} />
             <Route path="pedidos" element={<AdminQuotesPage />} />
             <Route path="resenas" element={<AdminReviewsPage />} />
+            <Route path="galeria" element={<AdminGalleryPage />} />
             <Route path="biblioteca" element={<AdminMediaPage />} />
             <Route path="actividad" element={<AdminActivityPage />} />
             <Route path="configuracion" element={<AdminSettingsPage />} />

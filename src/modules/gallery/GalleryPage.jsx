@@ -172,7 +172,7 @@ export default function GalleryPage() {
                   className="gallery-card__button"
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  aria-label={`Ampliar ${item.alt}`}
+                  aria-label={`Ampliar ${item.caption || item.alt}`}
                 >
                   <img
                     src={resolveMediaUrl(item.url)}
@@ -263,7 +263,7 @@ export default function GalleryPage() {
 
           <figure className="gallery-lightbox__figure">
             <img src={resolveMediaUrl(activeItem.url)} alt={activeItem.alt} />
-            <figcaption>{activeItem.alt}</figcaption>
+            <figcaption>{activeItem.caption || activeItem.alt}</figcaption>
           </figure>
 
           <button

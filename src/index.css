@@ -3966,6 +3966,73 @@ p {
   gap: 0.4rem;
 }
 
+.admin-gallery-editor {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-gallery-editor__item {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.admin-gallery-editor__item.is-hidden {
+  opacity: 0.62;
+}
+
+.admin-gallery-editor__preview {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.6rem;
+  background: #e4eef8;
+}
+
+.admin-gallery-editor__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-gallery-editor__fields {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.admin-gallery-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.admin-gallery-editor__move {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.admin-gallery-editor__move .button {
+  min-width: 2.4rem;
+  padding-inline: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .admin-gallery-editor__item {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-gallery-editor__preview {
+    aspect-ratio: 16 / 9;
+  }
+}
+
 .media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));

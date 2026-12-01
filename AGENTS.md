@@ -92,6 +92,7 @@ Reglas de dependencia:
 | `/admin/productos/:id`   | Edición de producto.                 |
 | `/admin/pedidos`         | Pedidos y descargas.                 |
 | `/admin/resenas`         | Moderación de reseñas.               |
+| `/admin/galeria`         | Edición y orden de la galería.       |
 | `/admin/biblioteca`      | Biblioteca de imágenes y variantes.  |
 | `/admin/actividad`       | Auditoría administrativa.            |
 | `/admin/configuracion`   | Portada, WhatsApp y SMTP.            |
