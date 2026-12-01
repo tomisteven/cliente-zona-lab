@@ -8,7 +8,7 @@ Maximizar la indexación orgánica, la calidad de los fragmentos en buscadores y
 
 - Metadatos por ruta: título, descripción, canonical, robots, Open Graph y Twitter Card.
 - `index.html` con metadatos base y fallback para crawlers sin JavaScript.
-- JSON-LD por página: `Organization`, `WebSite`, `CollectionPage`, `ItemList`, `Product`, `AggregateOffer`, `BreadcrumbList`, `FAQPage` y `AggregateRating` de reseñas aprobadas.
+- JSON-LD por página: `Organization`, `WebSite`, `CollectionPage`, `ImageGallery`, `ItemList`, `Product`, `AggregateOffer`, `BreadcrumbList`, `FAQPage` y `AggregateRating` de reseñas aprobadas.
 - Prerender de rutas en build: `/`, `/catalogo`, `/catalogo/:categoria`, `/personalizar` y `/productos/:slug`.
 - Campos SEO editables por producto (`seoTitle`, `seoDescription`).
 - Productos relacionados y enlaces internos hacia categorías.

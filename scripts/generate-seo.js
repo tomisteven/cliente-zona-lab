@@ -184,6 +184,16 @@ async function fetchAllProducts() {
   return items;
 }
 
+async function fetchGalleryImages() {
+  try {
+    const data = await fetchJson(`${API_BASE_URL}/gallery?limit=200`);
+
+    return data.items ?? [];
+  } catch {
+    return [];
+  }
+}
+
 async function hydrateProducts(summaries) {
   return Promise.all(
     summaries.map(async (summary) => {
@@ -343,6 +353,39 @@ function productContent(product) {
       }
     </main>
   `;
+}
+
+function galleryContent(images) {
+  return `
+    <main>
+      <h1>Galería de trabajos personalizados</h1>
+      <p>Una selección de bolsos, mochilas y accesorios producidos para marcas, clubes y empresas.</p>
+      <ul>
+        ${images
+          .map(
+            (image) => `
+          <li>
+            <img src="${escapeHtml(absoluteMedia(image.url))}"${responsiveImageAttributes(image.url, '(max-width: 640px) 100vw, 33vw')} alt="${escapeHtml(image.alt)}" width="${image.width ?? 1200}" height="${image.height ?? 900}" loading="lazy" />
+            <span>${escapeHtml(image.alt)}</span>
+          </li>`,
+          )
+          .join('')}
+      </ul>
+      <p><a href="/personalizar">Cotizar un trabajo similar</a> · <a href="/catalogo">Ver catálogo</a></p>
+    </main>
+  `;
+}
+
+function galleryJsonLd(images) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: 'Trabajos de Zona Lab',
+    description:
+      'Galería de bolsos, mochilas, neceseres y accesorios personalizados producidos por Zona Lab.',
+    url: `${SITE_URL}/galeria`,
+    image: images.map((image) => absoluteMedia(image.url)),
+  };
 }
 
 function faqContent() {
@@ -540,6 +583,7 @@ function buildSitemap(products) {
     { path: '/', priority: '1.0', changefreq: 'weekly' },
     { path: '/catalogo', priority: '0.9', changefreq: 'daily' },
     { path: '/personalizar', priority: '0.8', changefreq: 'weekly' },
+    { path: '/galeria', priority: '0.8', changefreq: 'weekly' },
     { path: '/preguntas-frecuentes', priority: '0.7', changefreq: 'monthly' },
     ...CATALOG_CATEGORIES.map((category) => ({
       path: `/catalogo/${category.value}`,
@@ -597,6 +641,7 @@ async function main() {
 
   let products = [];
   let settings = {};
+  let galleryImages = [];
 
   try {
     const summaries = await fetchAllProducts();
@@ -608,6 +653,7 @@ async function main() {
         reviews: await fetchProductReviews(product.id),
       })),
     );
+    galleryImages = await fetchGalleryImages();
   } catch (error) {
     console.warn(`⚠ No se pudo consultar la API para el SEO: ${error.message}`);
     console.warn('  Se generarán solo las rutas estáticas.');
@@ -678,6 +724,22 @@ async function main() {
   );
 
   await writeRoute(
+    'galeria',
+    buildPage({
+      head: buildHead({
+        title: 'Galería de trabajos personalizados',
+        description:
+          'Bolsos, mochilas, neceseres y accesorios personalizados producidos por Zona Lab para marcas, clubes y empresas.',
+        canonical: `${SITE_URL}/galeria`,
+        image: galleryImages[0] ? absoluteMedia(galleryImages[0].url) : undefined,
+        jsonLd: galleryJsonLd(galleryImages),
+      }),
+      content: galleryContent(galleryImages),
+      assetTags,
+    }),
+  );
+
+  await writeRoute(
     'preguntas-frecuentes',
     buildPage({
       head: buildHead({
@@ -727,7 +789,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
   );
 
   console.log(
-    `✓ SEO generado: ${products.length + CATALOG_CATEGORIES.length + 4} páginas, sitemap.xml y robots.txt para ${SITE_URL}`,
+    `✓ SEO generado: ${products.length + CATALOG_CATEGORIES.length + 5} páginas, sitemap.xml y robots.txt para ${SITE_URL}`,
   );
 }
 

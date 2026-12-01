@@ -7,6 +7,7 @@ import CategoryPage from '../modules/catalog/CategoryPage.jsx';
 import ProductDetailPage from '../modules/catalog/ProductDetailPage.jsx';
 import ContactPage from '../modules/contact/ContactPage.jsx';
 import FaqPage from '../modules/faq/FaqPage.jsx';
+import GalleryPage from '../modules/gallery/GalleryPage.jsx';
 import HomePage from '../modules/home/HomePage.jsx';
 import LegalPage from '../modules/legal/LegalPage.jsx';
 import QuoteWizardPage from '../modules/quotes/QuoteWizardPage.jsx';
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="personalizar" element={<QuoteWizardPage />} />
         <Route path="personalizar/:slug" element={<QuoteWizardPage />} />
         <Route path="contacto" element={<ContactPage />} />
+        <Route path="galeria" element={<GalleryPage />} />
         <Route path="preguntas-frecuentes" element={<FaqPage />} />
         <Route path="estado" element={<SystemStatusPage />} />
         <Route path="privacidad" element={<LegalPage kind="privacidad" />} />

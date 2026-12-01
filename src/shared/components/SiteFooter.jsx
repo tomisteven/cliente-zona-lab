@@ -46,6 +46,7 @@ export default function SiteFooter({ whatsappNumber, categories = [], logoUrl = 
           <h2>Navegación</h2>
           <Link to="/">Inicio</Link>
           <Link to="/catalogo">Catálogo</Link>
+          <Link to="/galeria">Galería</Link>
           <Link to="/personalizar">Personalizar pedido</Link>
           <Link to="/contacto">Contacto</Link>
           <Link to="/preguntas-frecuentes">Preguntas frecuentes</Link>

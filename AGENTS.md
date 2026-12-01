@@ -75,6 +75,7 @@ Reglas de dependencia:
 | `/`                      | Inicio.                              |
 | `/catalogo`              | Catálogo con filtros y búsqueda.     |
 | `/catalogo/:categoria`   | Landing SEO por categoría.           |
+| `/galeria`               | Galería pública de trabajos.         |
 | `/productos/:slug`       | Detalle de producto.                 |
 | `/personalizar`          | Wizard sin producto preseleccionado. |
 | `/personalizar/:slug`    | Wizard con producto preseleccionado. |

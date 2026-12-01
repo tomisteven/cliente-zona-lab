@@ -49,8 +49,9 @@ export default function AdminMediaPage() {
           <p className="eyebrow">Medios</p>
           <h1>Biblioteca de imágenes</h1>
           <p>
-            Reutilizá imágenes en productos y portada. Cada archivo genera variantes de 480, 960 y
-            1600 px para cargar más rápido.
+            Reutilizá imágenes en productos y portada. Las imágenes que subas también aparecen en la
+            galería pública de trabajos. Cada archivo genera variantes de 480, 960 y 1600 px para
+            cargar más rápido.
           </p>
         </div>
 

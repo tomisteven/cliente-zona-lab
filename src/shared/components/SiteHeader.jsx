@@ -8,6 +8,7 @@ import { CloseIcon, MenuIcon, WhatsAppIcon } from './Icons.jsx';
 const NAV_LINKS = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/catalogo', label: 'Catálogo' },
+  { to: '/galeria', label: 'Galería' },
   { to: '/personalizar', label: 'Personalizar' },
   { to: '/contacto', label: 'Contacto' },
 ];

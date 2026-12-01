@@ -61,6 +61,7 @@ public/
 | `home`          | Landing y bloques comerciales.                                                                             |
 | `legal`         | Privacidad, términos y política de cookies.                                                                |
 | `contact`       | Formulario público de consultas.                                                                           |
+| `gallery`       | Galería pública de imágenes y lightbox.                                                                    |
 | `faq`           | Preguntas frecuentes y schema FAQPage.                                                                     |
 | `reviews`       | Reseñas públicas y cliente API de moderación.                                                              |
 | `quotes`        | Wizard de cuatro pasos, estimación, archivos y envío.                                                      |
@@ -74,6 +75,7 @@ public/
 | `/`                      | Inicio.                              |
 | `/catalogo`              | Catálogo con filtros y búsqueda.     |
 | `/catalogo/:categoria`   | Landing SEO por categoría.           |
+| `/galeria`               | Galería pública de trabajos.         |
 | `/productos/:slug`       | Detalle de producto.                 |
 | `/personalizar`          | Wizard sin producto preseleccionado. |
 | `/personalizar/:slug`    | Wizard con producto preseleccionado. |

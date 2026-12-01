@@ -53,6 +53,31 @@ test.describe('sitio público', () => {
     await expectNoSeriousA11yIssues(page);
   });
 
+  test('galería carga, abre el lightbox y es accesible', async ({ page }) => {
+    await page.goto('/galeria');
+    await expect(
+      page.getByRole('heading', { name: /Ideas que se convierten en piezas únicas/i }),
+    ).toBeVisible();
+
+    const firstCard = page.locator('.gallery-card__button').first();
+
+    await expect(firstCard).toBeVisible();
+    await expect
+      .poll(() =>
+        firstCard.locator('img').evaluate((image) => image.complete && image.naturalWidth > 0),
+      )
+      .toBe(true);
+
+    await firstCard.click();
+    await expect(page.getByRole('dialog', { name: 'Vista ampliada del trabajo' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Cerrar vista ampliada' }).click();
+    await expect(
+      page.getByRole('dialog', { name: 'Vista ampliada del trabajo' }),
+    ).not.toBeVisible();
+    await expectNoSeriousA11yIssues(page);
+  });
+
   test('FAQ y legales cargan', async ({ page }) => {
     await page.goto('/preguntas-frecuentes');
     await expect(page.getByRole('heading', { name: /Preguntas frecuentes/i })).toBeVisible();
