@@ -15,7 +15,7 @@ function buildVideoFile() {
 describe('AdminVideoField', () => {
   it('sube el video y devuelve la URL y el identificador', async () => {
     uploadAdminVideo.mockResolvedValue({
-      url: 'https://res.cloudinary.com/demo/video/upload/q_auto,f_mp4/zona-lab/media/hero.mp4',
+      url: 'https://res.cloudinary.com/demo/video/upload/q_auto:best,f_mp4/zona-lab/media/hero.mp4',
       publicId: 'zona-lab/media/hero',
     });
     const onChange = vi.fn();
@@ -30,7 +30,7 @@ describe('AdminVideoField', () => {
       expect(uploadAdminVideo).toHaveBeenCalledTimes(1);
     });
     expect(onChange).toHaveBeenCalledWith({
-      url: 'https://res.cloudinary.com/demo/video/upload/q_auto,f_mp4/zona-lab/media/hero.mp4',
+      url: 'https://res.cloudinary.com/demo/video/upload/q_auto:best,f_mp4/zona-lab/media/hero.mp4',
       publicId: 'zona-lab/media/hero',
     });
   });
@@ -42,7 +42,7 @@ describe('AdminVideoField', () => {
       <AdminVideoField
         id="video-test"
         label="Video para escritorio"
-        value="https://res.cloudinary.com/demo/video/upload/q_auto,f_mp4/zona-lab/media/hero.mp4"
+        value="https://res.cloudinary.com/demo/video/upload/q_auto:best,f_mp4/zona-lab/media/hero.mp4"
         onChange={onChange}
       />,
     );

@@ -294,7 +294,8 @@ export default function AdminSettingsPage() {
             <p className="field-hint">
               Si cargás un video, reemplaza el banner principal y ocupa todo el ancho con 90% del
               alto de la pantalla. Subí una versión para escritorio y otra para mobile. El video se
-              guarda en Cloudinary y se reproduce sin sonido en loop.
+              guarda en Cloudinary, se reproduce sin sonido en loop y mantiene la resolución del
+              archivo original.
             </p>
           </div>
 
@@ -306,7 +307,7 @@ export default function AdminSettingsPage() {
               updateField('heroVideoDesktopUrl', video.url);
               updateField('heroVideoDesktopPublicId', video.publicId ?? '');
             }}
-            hint="Recomendado: MP4 horizontal, 1920×1080, hasta 100 MB."
+            hint="MP4 horizontal en la mayor resolución posible (hasta 4K), hasta 100 MB."
           />
 
           <AdminVideoField
@@ -317,7 +318,7 @@ export default function AdminSettingsPage() {
               updateField('heroVideoMobileUrl', video.url);
               updateField('heroVideoMobilePublicId', video.publicId ?? '');
             }}
-            hint="Recomendado: MP4 vertical, 1080×1920, hasta 100 MB. Si no cargás uno, se usa el de escritorio."
+            hint="MP4 vertical en la mayor resolución posible, hasta 100 MB. Si no cargás uno, se usa el de escritorio."
           />
         </section>
 

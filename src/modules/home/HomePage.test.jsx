@@ -24,9 +24,9 @@ const BASE_SETTINGS = {
 };
 
 const DESKTOP_VIDEO =
-  'https://res.cloudinary.com/demo/video/upload/q_auto,f_mp4/zona-lab/media/desktop.mp4';
+  'https://res.cloudinary.com/demo/video/upload/q_auto:best,f_mp4/zona-lab/media/desktop.mp4';
 const MOBILE_VIDEO =
-  'https://res.cloudinary.com/demo/video/upload/q_auto,f_mp4/zona-lab/media/mobile.mp4';
+  'https://res.cloudinary.com/demo/video/upload/q_auto:best,f_mp4/zona-lab/media/mobile.mp4';
 
 function renderHome(settings) {
   return render(

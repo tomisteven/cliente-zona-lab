@@ -133,7 +133,7 @@ function cloudinaryUploadRequest({ upload, file, onProgress }) {
 
       if (xhr.status >= 200 && xhr.status < 300 && body?.public_id) {
         resolve({
-          url: `https://res.cloudinary.com/${upload.cloudName}/video/upload/q_auto,f_mp4/${body.public_id}.mp4`,
+          url: `https://res.cloudinary.com/${upload.cloudName}/video/upload/q_auto:best,f_mp4/${body.public_id}.mp4`,
           publicId: body.public_id,
         });
         return;
