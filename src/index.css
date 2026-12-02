@@ -4065,6 +4065,18 @@ p {
   transition: width 120ms ease;
 }
 
+.admin-video-field__resolution {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.admin-video-field__resolution--warning {
+  color: var(--danger);
+  font-weight: 620;
+}
+
 .admin-form__subsection {
   margin-top: 0.4rem;
   padding-top: 1rem;

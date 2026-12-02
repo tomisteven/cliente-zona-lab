@@ -52,6 +52,46 @@ describe('AdminVideoField', () => {
     expect(onChange).toHaveBeenCalledWith({ url: '', publicId: '' });
   });
 
+  it('muestra la resolución detectada y advierte cuando es baja', () => {
+    const { container } = render(
+      <AdminVideoField
+        id="video-test"
+        label="Video para escritorio"
+        value="https://res.cloudinary.com/demo/video/upload/q_auto:best,f_mp4/zona-lab/media/hero.mp4"
+        onChange={vi.fn()}
+      />,
+    );
+    const video = container.querySelector('video');
+
+    Object.defineProperty(video, 'videoWidth', { configurable: true, value: 848 });
+    Object.defineProperty(video, 'videoHeight', { configurable: true, value: 478 });
+
+    fireEvent.loadedMetadata(video);
+
+    expect(screen.getByRole('status')).toHaveTextContent('848 × 478');
+    expect(screen.getByRole('status')).toHaveTextContent(/baja para pantallas grandes/i);
+  });
+
+  it('no advierte cuando la resolución es alta', () => {
+    const { container } = render(
+      <AdminVideoField
+        id="video-test"
+        label="Video para escritorio"
+        value="https://res.cloudinary.com/demo/video/upload/q_auto:best,f_mp4/zona-lab/media/hero.mp4"
+        onChange={vi.fn()}
+      />,
+    );
+    const video = container.querySelector('video');
+
+    Object.defineProperty(video, 'videoWidth', { configurable: true, value: 3840 });
+    Object.defineProperty(video, 'videoHeight', { configurable: true, value: 2160 });
+
+    fireEvent.loadedMetadata(video);
+
+    expect(screen.getByRole('status')).toHaveTextContent('3840 × 2160');
+    expect(screen.getByRole('status')).not.toHaveTextContent(/baja para pantallas grandes/i);
+  });
+
   it('rechaza archivos que no son video', async () => {
     const onChange = vi.fn();
 

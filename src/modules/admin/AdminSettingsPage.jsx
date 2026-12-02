@@ -295,7 +295,8 @@ export default function AdminSettingsPage() {
               Si cargás un video, reemplaza el banner principal y ocupa todo el ancho con 90% del
               alto de la pantalla. Subí una versión para escritorio y otra para mobile. El video se
               guarda en Cloudinary, se reproduce sin sonido en loop y mantiene la resolución del
-              archivo original.
+              archivo original. Usá el archivo exportado directo de tu editor, sin pasar por
+              WhatsApp.
             </p>
           </div>
 

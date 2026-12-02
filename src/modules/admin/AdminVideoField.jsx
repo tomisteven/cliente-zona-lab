@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { resolveMediaUrl } from '../../shared/api/http-client.js';
 import { UploadIcon } from '../../shared/components/Icons.jsx';
@@ -9,10 +9,25 @@ import {
 } from '../../shared/utils/files.js';
 import { uploadAdminVideo } from './admin.api.js';
 
+const MIN_RECOMMENDED_SHORTER_SIDE = 720;
+
 export default function AdminVideoField({ id, label, value, hint, onChange }) {
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState(null);
+  const [dimensions, setDimensions] = useState(null);
+
+  useEffect(() => {
+    setDimensions(null);
+  }, [value]);
+
+  function handleLoadedMetadata(event) {
+    const { videoWidth, videoHeight } = event.currentTarget;
+
+    if (videoWidth > 0 && videoHeight > 0) {
+      setDimensions({ width: videoWidth, height: videoHeight });
+    }
+  }
 
   async function handleFileChange(event) {
     const file = event.target.files?.[0] ?? null;
@@ -70,6 +85,7 @@ export default function AdminVideoField({ id, label, value, hint, onChange }) {
             muted
             playsInline
             preload="metadata"
+            onLoadedMetadata={handleLoadedMetadata}
           />
         ) : (
           <span className="admin-image-field__placeholder" aria-hidden="true">
@@ -93,6 +109,21 @@ export default function AdminVideoField({ id, label, value, hint, onChange }) {
             disabled={uploading}
           />
           <p className="field-hint">{hint ?? `MP4, WEBM o MOV · hasta ${MAX_VIDEO_FILE_MB} MB.`}</p>
+
+          {value && dimensions && (
+            <p
+              className={`admin-video-field__resolution${
+                Math.min(dimensions.width, dimensions.height) < MIN_RECOMMENDED_SHORTER_SIDE
+                  ? ' admin-video-field__resolution--warning'
+                  : ''
+              }`}
+              role="status"
+            >
+              Resolución detectada: {dimensions.width} × {dimensions.height} px
+              {Math.min(dimensions.width, dimensions.height) < MIN_RECOMMENDED_SHORTER_SIDE &&
+                ' · Es baja para pantallas grandes. Subí el archivo original exportado de tu editor, no una copia reenviada por WhatsApp.'}
+            </p>
+          )}
 
           {uploading && (
             <div

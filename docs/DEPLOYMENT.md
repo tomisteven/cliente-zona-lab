@@ -39,6 +39,7 @@ SEO_API_BASE_URL=https://api.example.com/api
 - Si el hosting aplica CSP, `img-src` y `media-src` deben permitir `https://res.cloudinary.com`.
 - `VITE_MEDIA_BASE_URL` solo define el origen de `/uploads/media`; no apuntes directo a Cloudinary.
 - El video de portada usa URLs absolutas de Cloudinary y se reproduce con `autoplay`, `muted`, `loop` y `playsInline`.
+- El panel muestra la resolución detectada del video y advierte si es menor a 720 px en su lado más corto. Para máxima nitidez hay que subir el archivo original, no una copia comprimida por mensajería.
 
 ## Build
 
