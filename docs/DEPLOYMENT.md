@@ -17,12 +17,14 @@ VITE_GOOGLE_SITE_VERIFICATION=
 VITE_BING_SITE_VERIFICATION=
 VITE_MAX_DESIGN_MB=2
 VITE_MAX_MEDIA_MB=4
+VITE_MAX_VIDEO_MB=100
 SEO_API_BASE_URL=https://api.example.com/api
 ```
 
 - `VITE_API_BASE_URL` debe incluir `/api` si la API usa ese prefijo.
 - `VITE_MEDIA_BASE_URL` debe ser el origen de la API o un CDN de imágenes.
 - `VITE_MAX_DESIGN_MB` y `VITE_MAX_MEDIA_MB` deben coincidir con el backend. Con backend en Vercel: `2` y `4`.
+- `VITE_MAX_VIDEO_MB` limita el video de portada en el navegador. La subida va directo a Cloudinary, no pasa por Vercel.
 - `VITE_SITE_URL` debe ser el dominio público exacto, sin barra final.
 - `VITE_GOOGLE_SITE_VERIFICATION` y `VITE_BING_SITE_VERIFICATION` son opcionales.
 - `SEO_API_BASE_URL` se usa solo en `build:seo` y no se publica.
@@ -34,8 +36,9 @@ SEO_API_BASE_URL=https://api.example.com/api
 
 - Las URLs de producto siguen siendo `/uploads/media/...`.
 - La API puede redirigir esas rutas a Cloudinary; el frontend no necesita cambios.
-- Si el hosting aplica CSP, `img-src` debe permitir `https://res.cloudinary.com`.
+- Si el hosting aplica CSP, `img-src` y `media-src` deben permitir `https://res.cloudinary.com`.
 - `VITE_MEDIA_BASE_URL` solo define el origen de `/uploads/media`; no apuntes directo a Cloudinary.
+- El video de portada usa URLs absolutas de Cloudinary y se reproduce con `autoplay`, `muted`, `loop` y `playsInline`.
 
 ## Build
 

@@ -688,6 +688,68 @@ p {
   content: '';
 }
 
+.hero-home--video {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 90vh;
+  padding: 0;
+  background: var(--ink);
+}
+
+.hero-home--video::before {
+  display: none;
+}
+
+.hero-home__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #050b16;
+}
+
+.hero-home__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-home__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 11, 22, 0.92) 0%,
+      rgba(5, 11, 22, 0.68) 45%,
+      rgba(5, 11, 22, 0.18) 100%
+    ),
+    linear-gradient(0deg, rgba(5, 11, 22, 0.85) 0%, rgba(5, 11, 22, 0) 45%);
+  pointer-events: none;
+}
+
+.hero-home__overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding-top: clamp(5rem, 9vw, 8rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.hero-home--video .hero-home__content {
+  max-width: 44rem;
+}
+
+.hero-strip--overlay {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
 .hero-home__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -3966,6 +4028,53 @@ p {
   gap: 0.4rem;
 }
 
+.admin-video-field .admin-image-field__body {
+  flex-wrap: wrap;
+}
+
+.admin-video-field .admin-image-field__body > div {
+  flex: 1 1 14rem;
+}
+
+.admin-video-field .admin-image-field__placeholder {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.admin-video-field__preview {
+  width: min(100%, 22rem);
+  max-height: 12rem;
+  border-radius: 0.6rem;
+  background: #050b16;
+  object-fit: cover;
+}
+
+.admin-video-field__progress {
+  overflow: hidden;
+  width: 100%;
+  height: 0.4rem;
+  margin-top: 0.6rem;
+  border-radius: 999px;
+  background: rgba(5, 11, 22, 0.12);
+}
+
+.admin-video-field__progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 120ms ease;
+}
+
+.admin-form__subsection {
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.admin-form__subsection h3 {
+  margin-bottom: 0.3rem;
+}
+
 .admin-gallery-editor {
   display: grid;
   gap: 1rem;
@@ -4792,6 +4901,20 @@ p {
 
   .hero-home {
     padding-top: 2.8rem;
+  }
+
+  .hero-home--video {
+    min-height: 88vh;
+    padding-top: 0;
+  }
+
+  .hero-home__overlay {
+    padding-top: 5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-home--video h1 {
+    font-size: clamp(2.4rem, 10vw, 3.6rem);
   }
 
   .hero-home::before {

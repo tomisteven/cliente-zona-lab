@@ -9,6 +9,8 @@ vi.mock('./admin.api.js', () => ({
   updateAdminSettings: vi.fn(),
   sendAdminTestEmail: vi.fn(),
   deleteAdminMedia: vi.fn(),
+  deleteAdminVideo: vi.fn(),
+  uploadAdminVideo: vi.fn(),
   listAdminMedia: vi.fn(),
 }));
 

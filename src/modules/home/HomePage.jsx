@@ -5,6 +5,7 @@ import { resolveMediaUrl } from '../../shared/api/http-client.js';
 import { resolveMediaSrcSet } from '../../shared/api/media.js';
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from '../../shared/components/Icons.jsx';
 import { EmptyState, ErrorState } from '../../shared/components/PageStates.jsx';
+import { useMediaQuery } from '../../shared/hooks/useMediaQuery.js';
 import { usePageMeta } from '../../shared/hooks/usePageMeta.js';
 import { getSiteUrl } from '../../shared/seo/urls.js';
 import { buildWhatsAppUrl } from '../../shared/utils/whatsapp.js';
@@ -103,6 +104,15 @@ export default function HomePage() {
 
   const [productsState, setProductsState] = useState(INITIAL_PRODUCTS_STATE);
   const [attempt, setAttempt] = useState(0);
+  const isMobileViewport = useMediaQuery('(max-width: 900px)');
+  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const desktopVideoUrl = settings.heroVideoDesktopUrl ?? '';
+  const mobileVideoUrl = settings.heroVideoMobileUrl ?? '';
+  const heroVideoUrl = isMobileViewport
+    ? mobileVideoUrl || desktopVideoUrl
+    : desktopVideoUrl || mobileVideoUrl;
+  const showHeroVideo = Boolean(heroVideoUrl) && !prefersReducedMotion;
+  const heroPosterUrl = settings.heroImageUrl ? resolveMediaUrl(settings.heroImageUrl) : undefined;
   const whatsappUrl = buildWhatsAppUrl(
     settings.whatsappNumber,
     'Hola Zona Lab, quiero consultar por una línea personalizada de bolsos y accesorios.',
@@ -138,64 +148,92 @@ export default function HomePage() {
     };
   }, [attempt]);
 
+  const heroContent = (
+    <>
+      <p className="eyebrow eyebrow--accent">Fabricación propia · Personalización</p>
+      <h1>{settings.heroTitle}</h1>
+      <p className="hero-home__subtitle">{settings.heroSubtitle}</p>
+      <div className="hero-home__actions">
+        <Link className="button button--accent button--large" to="/catalogo">
+          Ver catálogo
+          <ArrowIcon />
+        </Link>
+        <Link className="button button--outline-light button--large" to="/personalizar">
+          Cotizar mi pedido
+        </Link>
+      </div>
+      <ul className="hero-home__points">
+        <li>
+          <CheckIcon />
+          Diseño a medida
+        </li>
+        <li>
+          <CheckIcon />
+          Producción por cantidad
+        </li>
+        <li>
+          <CheckIcon />
+          Atención directa
+        </li>
+      </ul>
+    </>
+  );
+
   return (
     <>
-      <section className="hero-home">
-        <div className="container hero-home__grid">
-          <div className="hero-home__content">
-            <p className="eyebrow eyebrow--accent">Fabricación propia · Personalización</p>
-            <h1>{settings.heroTitle}</h1>
-            <p className="hero-home__subtitle">{settings.heroSubtitle}</p>
-            <div className="hero-home__actions">
-              <Link className="button button--accent button--large" to="/catalogo">
-                Ver catálogo
-                <ArrowIcon />
-              </Link>
-              <Link className="button button--outline-light button--large" to="/personalizar">
-                Cotizar mi pedido
-              </Link>
-            </div>
-            <ul className="hero-home__points">
-              <li>
-                <CheckIcon />
-                Diseño a medida
-              </li>
-              <li>
-                <CheckIcon />
-                Producción por cantidad
-              </li>
-              <li>
-                <CheckIcon />
-                Atención directa
-              </li>
-            </ul>
+      <section className={`hero-home${showHeroVideo ? ' hero-home--video' : ''}`}>
+        {showHeroVideo && (
+          <div className="hero-home__media" aria-hidden="true">
+            <video
+              key={heroVideoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster={heroPosterUrl}
+              disablePictureInPicture
+            >
+              <source src={resolveMediaUrl(heroVideoUrl)} type="video/mp4" />
+            </video>
+            <span className="hero-home__scrim" />
           </div>
+        )}
 
-          <div className="hero-home__visual">
-            {settings.heroImageUrl ? (
-              <img
-                src={resolveMediaUrl(settings.heroImageUrl)}
-                srcSet={resolveMediaSrcSet(settings.heroImageUrl, resolveMediaUrl) ?? undefined}
-                sizes="(max-width: 900px) 100vw, 48vw"
-                alt="Producción personalizada de Zona Lab"
-                fetchPriority="high"
-              />
-            ) : (
-              <div className="hero-art" aria-hidden="true">
-                <span className="hero-art__label">ZONA LAB</span>
-                <strong>ZL</strong>
-                <span className="hero-art__caption">BOLSOS · MOCHILAS · ACCESORIOS</span>
-                <span className="hero-art__badge">HECHO A MEDIDA</span>
+        {showHeroVideo ? (
+          <div className="container hero-home__overlay">
+            <div className="hero-home__content">{heroContent}</div>
+          </div>
+        ) : (
+          <div className="container hero-home__grid">
+            <div className="hero-home__content">{heroContent}</div>
+
+            <div className="hero-home__visual">
+              {settings.heroImageUrl ? (
+                <img
+                  src={resolveMediaUrl(settings.heroImageUrl)}
+                  srcSet={resolveMediaSrcSet(settings.heroImageUrl, resolveMediaUrl) ?? undefined}
+                  sizes="(max-width: 900px) 100vw, 48vw"
+                  alt="Producción personalizada de Zona Lab"
+                  fetchPriority="high"
+                />
+              ) : (
+                <div className="hero-art" aria-hidden="true">
+                  <span className="hero-art__label">ZONA LAB</span>
+                  <strong>ZL</strong>
+                  <span className="hero-art__caption">BOLSOS · MOCHILAS · ACCESORIOS</span>
+                  <span className="hero-art__badge">HECHO A MEDIDA</span>
+                </div>
+              )}
+              <div className="hero-home__tag">
+                <span>Tu marca</span>
+                <strong>Tu diseño</strong>
               </div>
-            )}
-            <div className="hero-home__tag">
-              <span>Tu marca</span>
-              <strong>Tu diseño</strong>
             </div>
           </div>
-        </div>
+        )}
 
-        <div className="container hero-strip">
+        <div className={`container hero-strip${showHeroVideo ? ' hero-strip--overlay' : ''}`}>
           {CATALOG_CATEGORIES.map((category) => (
             <Link key={category.value} to={`/catalogo/${category.value}`}>
               {category.label}

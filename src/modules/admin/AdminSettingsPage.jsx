@@ -3,17 +3,23 @@ import { useEffect, useState } from 'react';
 import { ErrorState, InlineMessage, LoadingState } from '../../shared/components/PageStates.jsx';
 import {
   deleteAdminMedia,
+  deleteAdminVideo,
   getAdminSettings,
   sendAdminTestEmail,
   updateAdminSettings,
 } from './admin.api.js';
 import AdminImageField from './AdminImageField.jsx';
+import AdminVideoField from './AdminVideoField.jsx';
 
 const EMPTY_FORM = {
   whatsappNumber: '',
   heroTitle: '',
   heroSubtitle: '',
   heroImageUrl: '',
+  heroVideoDesktopUrl: '',
+  heroVideoDesktopPublicId: '',
+  heroVideoMobileUrl: '',
+  heroVideoMobilePublicId: '',
   logoUrl: '',
   emailNotificationsEnabled: false,
   notificationEmail: '',
@@ -31,6 +37,10 @@ function mapSettingsToForm(settings) {
     heroTitle: settings.heroTitle,
     heroSubtitle: settings.heroSubtitle,
     heroImageUrl: settings.heroImageUrl ?? '',
+    heroVideoDesktopUrl: settings.heroVideoDesktopUrl ?? '',
+    heroVideoDesktopPublicId: settings.heroVideoDesktopPublicId ?? '',
+    heroVideoMobileUrl: settings.heroVideoMobileUrl ?? '',
+    heroVideoMobilePublicId: settings.heroVideoMobilePublicId ?? '',
     logoUrl: settings.logoUrl ?? '',
     emailNotificationsEnabled: Boolean(settings.emailNotificationsEnabled),
     notificationEmail: settings.notificationEmail ?? '',
@@ -48,6 +58,10 @@ export default function AdminSettingsPage() {
   const [loadError, setLoadError] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [initialHeroImageUrl, setInitialHeroImageUrl] = useState('');
+  const [initialHeroVideos, setInitialHeroVideos] = useState({
+    desktop: { url: '', publicId: '' },
+    mobile: { url: '', publicId: '' },
+  });
   const [initialLogoUrl, setInitialLogoUrl] = useState('');
   const [hasSmtpAppPassword, setHasSmtpAppPassword] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -70,6 +84,16 @@ export default function AdminSettingsPage() {
 
         setForm(mapSettingsToForm(settings));
         setInitialHeroImageUrl(settings.heroImageUrl ?? '');
+        setInitialHeroVideos({
+          desktop: {
+            url: settings.heroVideoDesktopUrl ?? '',
+            publicId: settings.heroVideoDesktopPublicId ?? '',
+          },
+          mobile: {
+            url: settings.heroVideoMobileUrl ?? '',
+            publicId: settings.heroVideoMobilePublicId ?? '',
+          },
+        });
         setInitialLogoUrl(settings.logoUrl ?? '');
         setHasSmtpAppPassword(Boolean(settings.hasSmtpAppPassword));
         setStatus('ready');
@@ -106,6 +130,10 @@ export default function AdminSettingsPage() {
       heroTitle: form.heroTitle.trim(),
       heroSubtitle: form.heroSubtitle.trim(),
       heroImageUrl: form.heroImageUrl,
+      heroVideoDesktopUrl: form.heroVideoDesktopUrl,
+      heroVideoDesktopPublicId: form.heroVideoDesktopPublicId,
+      heroVideoMobileUrl: form.heroVideoMobileUrl,
+      heroVideoMobilePublicId: form.heroVideoMobilePublicId,
       logoUrl: form.logoUrl,
       emailNotificationsEnabled: form.emailNotificationsEnabled,
       notificationEmail: form.notificationEmail.trim(),
@@ -134,7 +162,26 @@ export default function AdminSettingsPage() {
         deleteAdminMedia(initialLogoUrl).catch(() => {});
       }
 
+      for (const [previous, nextUrl] of [
+        [initialHeroVideos.desktop, response.settings.heroVideoDesktopUrl],
+        [initialHeroVideos.mobile, response.settings.heroVideoMobileUrl],
+      ]) {
+        if (previous.publicId && previous.url !== (nextUrl ?? '')) {
+          deleteAdminVideo(previous.publicId).catch(() => {});
+        }
+      }
+
       setInitialHeroImageUrl(response.settings.heroImageUrl ?? '');
+      setInitialHeroVideos({
+        desktop: {
+          url: response.settings.heroVideoDesktopUrl ?? '',
+          publicId: response.settings.heroVideoDesktopPublicId ?? '',
+        },
+        mobile: {
+          url: response.settings.heroVideoMobileUrl ?? '',
+          publicId: response.settings.heroVideoMobilePublicId ?? '',
+        },
+      });
       setInitialLogoUrl(response.settings.logoUrl ?? '');
       setSuccessMessage('La configuración se guardó correctamente.');
     } catch (error) {
@@ -237,8 +284,40 @@ export default function AdminSettingsPage() {
           <AdminImageField
             id="settings-hero-image"
             label="Imagen de portada"
+            hint="Se usa como respaldo y como poster del video cuando no hay un video cargado."
             value={form.heroImageUrl}
             onChange={(value) => updateField('heroImageUrl', value)}
+          />
+
+          <div className="admin-form__subsection">
+            <h3>Video de portada</h3>
+            <p className="field-hint">
+              Si cargás un video, reemplaza el banner principal y ocupa todo el ancho con 90% del
+              alto de la pantalla. Subí una versión para escritorio y otra para mobile. El video se
+              guarda en Cloudinary y se reproduce sin sonido en loop.
+            </p>
+          </div>
+
+          <AdminVideoField
+            id="settings-hero-video-desktop"
+            label="Video para escritorio"
+            value={form.heroVideoDesktopUrl}
+            onChange={(video) => {
+              updateField('heroVideoDesktopUrl', video.url);
+              updateField('heroVideoDesktopPublicId', video.publicId ?? '');
+            }}
+            hint="Recomendado: MP4 horizontal, 1920×1080, hasta 100 MB."
+          />
+
+          <AdminVideoField
+            id="settings-hero-video-mobile"
+            label="Video para mobile"
+            value={form.heroVideoMobileUrl}
+            onChange={(video) => {
+              updateField('heroVideoMobileUrl', video.url);
+              updateField('heroVideoMobilePublicId', video.publicId ?? '');
+            }}
+            hint="Recomendado: MP4 vertical, 1080×1920, hasta 100 MB. Si no cargás uno, se usa el de escritorio."
           />
         </section>
 

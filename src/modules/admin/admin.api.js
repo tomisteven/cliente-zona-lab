@@ -1,4 +1,4 @@
-import { adminRequest, getApiUrl, request } from '../../shared/api/http-client.js';
+import { adminRequest, getApiUrl, request, ApiError } from '../../shared/api/http-client.js';
 
 function buildQuery(params) {
   const searchParams = new URLSearchParams();
@@ -97,6 +97,76 @@ export function uploadAdminMedia(file) {
   return adminRequest('/admin/uploads/media', {
     method: 'POST',
     body: formData,
+  });
+}
+
+function cloudinaryUploadRequest({ upload, file, onProgress }) {
+  return new Promise((resolve, reject) => {
+    const formData = new FormData();
+
+    formData.set('file', file, file.name);
+    formData.set('api_key', upload.apiKey);
+    formData.set('timestamp', String(upload.timestamp));
+    formData.set('signature', upload.signature);
+    formData.set('folder', upload.folder);
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.open('POST', upload.uploadUrl);
+
+    if (typeof onProgress === 'function') {
+      xhr.upload.addEventListener('progress', (event) => {
+        if (event.lengthComputable) {
+          onProgress(Math.round((event.loaded / event.total) * 100));
+        }
+      });
+    }
+
+    xhr.addEventListener('load', () => {
+      let body = null;
+
+      try {
+        body = JSON.parse(xhr.responseText);
+      } catch {
+        // Cloudinary puede responder con texto plano ante un error.
+      }
+
+      if (xhr.status >= 200 && xhr.status < 300 && body?.public_id) {
+        resolve({
+          url: `https://res.cloudinary.com/${upload.cloudName}/video/upload/q_auto,f_mp4/${body.public_id}.mp4`,
+          publicId: body.public_id,
+        });
+        return;
+      }
+
+      reject(
+        new ApiError(body?.error?.message ?? 'No se pudo subir el video.', {
+          status: xhr.status,
+          code: 'VIDEO_UPLOAD_FAILED',
+        }),
+      );
+    });
+
+    xhr.addEventListener('error', () => {
+      reject(new ApiError('No se pudo conectar con Cloudinary.'));
+    });
+
+    xhr.send(formData);
+  });
+}
+
+export async function uploadAdminVideo(file, { onProgress } = {}) {
+  const response = await adminRequest('/admin/uploads/video-signature', {
+    method: 'POST',
+    body: {},
+  });
+
+  return cloudinaryUploadRequest({ upload: response.upload, file, onProgress });
+}
+
+export function deleteAdminVideo(publicId) {
+  return adminRequest(`/admin/uploads/video${buildQuery({ publicId })}`, {
+    method: 'DELETE',
   });
 }
 
